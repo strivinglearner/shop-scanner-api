@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة الإدارة | سوبرماركت الأمل</title>
+<%= csrf_meta_tags %>
+<style>
+:root{--g:#12823c;--bg:#f6f8f6;--line:#dfe6df}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:#1b2a1f}
+header{background:var(--g);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#fff;text-decoration:none}main{max-width:980px;margin:20px auto;padding:0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.bc{display:inline-block;background:#eef5ee;border-radius:6px;padding:1px 7px;margin:2px;font:13px ui-monospace,monospace;direction:ltr}
+.btn{background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;color:var(--g);border:1px solid var(--g)}.btn.red{background:#b3261e}
+label{display:block;margin:12px 0 4px;font-weight:600}input,textarea{width:100%;padding:9px;border:1px solid #c7d2c7;border-radius:8px;font:inherit}
+textarea{min-height:110px;direction:ltr;font-family:ui-monospace,monospace}.notice{background:#e6f4ea;padding:10px 14px;border-radius:8px;margin-bottom:12px}
+.err{background:#fdecea;color:#8a1f17;padding:10px 14px;border-radius:8px;margin-bottom:12px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+</style></head>
+<body><header><strong>لوحة إدارة المتجر (تجريبي)</strong><a href="https://shop-scanner-app.pages.dev/" target="_blank" rel="noopener">عرض المتجر ↗</a></header>
+<main><% if notice %><div class="notice"><%= notice %></div><% end %><%= yield %></main></body></html>

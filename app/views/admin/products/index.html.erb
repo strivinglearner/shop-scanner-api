@@ -1,0 +1,16 @@
+<div class="card">
+  <form method="get" class="row">
+    <input name="q" value="<%= params[:q] %>" placeholder="بحث بالاسم أو الباركود" style="flex:1;min-width:180px">
+    <button class="btn ghost">بحث</button>
+    <%= link_to "+ منتج جديد", new_admin_product_path, class: "btn" %>
+  </form>
+</div>
+<div class="card" style="overflow-x:auto"><table>
+<tr><th>المنتج</th><th>القسم</th><th>السعر</th><th>المخزون</th><th>الباركودات</th><th></th></tr>
+<% @products.each do |p| %>
+<tr><td><b><%= p.name %></b></td><td><%= p.category %></td><td><%= p.price.to_f %></td><td><%= p.stock %></td>
+<td><% p.barcodes.each do |b| %><span class="bc"><%= b.code %></span><% end %></td>
+<td class="row"><%= link_to "تعديل", edit_admin_product_path(p), class: "btn ghost" %>
+<%= button_to "حذف", admin_product_path(p), method: :delete, class: "btn red", form: { data: {}, onsubmit: "return confirm('حذف المنتج؟')" } %></td></tr>
+<% end %>
+</table><p><%= @products.size %> منتج</p></div>
