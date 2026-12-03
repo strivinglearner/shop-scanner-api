@@ -4,3 +4,4 @@
 .env
 /config/master.key
 /.bundle
+.env

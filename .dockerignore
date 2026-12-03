@@ -4,3 +4,5 @@ tmp/*
 storage/*
 .env
 config/master.key
+deploy/
+docker-compose.yml
