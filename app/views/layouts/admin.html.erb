@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex">
 <title>لوحة الإدارة | أسواق العيلة</title>
 <%= csrf_meta_tags %>
-<%= render "layouts/style" %></head>
-<body><header><img src="/logo.jpg" alt="أسواق العيلة">
+<%= render "layouts/style" %><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet"></head>
+<body><header><span class="wm"><b class="a" data-t="أسواق">أسواق</b><b class="b" data-t="العيلة">العيلة</b></span>
 <nav>
 <%= link_to "المنتجات", admin_products_path, class: ("on" if controller_name == "products") %>
 <%= link_to "شاشة البيع", admin_sell_path, class: ("on" if controller_name == "sell") %>

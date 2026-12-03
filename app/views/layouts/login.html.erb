@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>دخول الإدارة | أسواق العيلة</title><%= csrf_meta_tags %><%= render "layouts/style" %></head>
+<title>دخول الإدارة | أسواق العيلة</title><%= csrf_meta_tags %><%= render "layouts/style" %><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet"></head>
 <body style="background:#24247a;min-height:100vh;display:grid;place-items:center">
-<div class="card" style="width:min(380px,92vw);text-align:center;background:#fff"><img src="/logo.jpg" alt="أسواق العيلة" style="width:100%;display:block">
+<div class="card" style="width:min(380px,92vw);text-align:center;background:#fff"><div style="background:#24247a;border-radius:10px;padding:14px 0"><span class="wm login-wm"><b class="a" data-t="أسواق">أسواق</b><b class="b" data-t="العيلة">العيلة</b></span></div>
 <% if alert %><div class="err" style="margin-top:12px"><%= alert %></div><% end %><%= yield %></div></body></html>

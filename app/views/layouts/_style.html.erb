@@ -2,7 +2,7 @@
 :root{--navy:#24247a;--navy2:#1a1a5c;--blue:#1f3fcf;--cyan:#3fd0ff;--bg:#f2f4fb;--line:#d9def0}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:#16183a}
 header{background:#24247a;color:#fff;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:3px solid var(--cyan)}
-header img{height:46px}header nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+header nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}
 header a,header button.lk{color:#fff;text-decoration:none;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.1);border:0;font:inherit;cursor:pointer}
 header a:hover,header a.on{background:var(--cyan);color:#10124a}main{max-width:1000px;margin:20px auto;padding:0 16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
@@ -16,4 +16,12 @@ label{display:block;margin:12px 0 4px;font-weight:600}input,textarea,select{widt
 .err{background:#fdecea;color:#8a1f17;padding:10px 14px;border-radius:8px;margin-bottom:12px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid2{grid-template-columns:1fr}}
 .ltr{direction:ltr}.muted{color:#6a6f99;font-size:14px}.pill{background:var(--cyan);color:#10124a;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700}
+/* Live-text wordmark (no image): CSS-styled Arabic lettering */
+.wm{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-family:Cairo,Tahoma,sans-serif;font-weight:900;font-size:var(--wm,40px);letter-spacing:0;direction:rtl}
+.wm b{position:relative;display:block;color:#dbe6ee;-webkit-text-stroke:calc(var(--wm,40px)*.08) #2848c9;paint-order:stroke fill;text-shadow:0 calc(var(--wm,40px)*.04) calc(var(--wm,40px)*.08) rgba(0,0,0,.35);font-weight:900}
+.wm b::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:#e8f6f8;-webkit-text-stroke:calc(var(--wm,40px)*.17) #e8f6f8;paint-order:stroke fill;text-shadow:none}
+.wm .a{font-size:.42em;margin-bottom:.12em;-webkit-text-stroke:0;color:#e8f6f8;text-shadow:none;font-weight:800}
+.wm .a::before{display:none}
+.wm .b{font-size:1em;padding:.08em .15em}
+header .wm{--wm:34px}.login-wm{--wm:64px;margin:6px 0 10px}
 </style>
