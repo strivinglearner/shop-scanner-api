@@ -1,0 +1,6 @@
+<div class="row" style="justify-content:space-between"><h2 style="margin-top:0">المستخدمون</h2><%= link_to "+ مستخدم جديد", new_admin_user_path, class: "btn" %></div>
+<p class="muted">المدير العام: كل الصلاحيات. المشرف: يرى الأسعار ويستخدم شاشة البيع فقط.</p>
+<div class="card"><table><tr><th>المستخدم</th><th>الاسم</th><th>الدور</th><th>الحالة</th><th></th></tr>
+<% @users.each do |u| %><tr><td class="ltr"><%= u.username %></td><td><%= u.display_name %></td><td><%= u.super? ? "مدير عام" : "مشرف" %></td><td><%= u.active ? "نشط" : "معطّل" %></td>
+<td class="row"><%= link_to "تعديل", edit_admin_user_path(u), class: "btn ghost" %>
+<% unless u == current_admin %><%= button_to "حذف", admin_user_path(u), method: :delete, class: "btn red", form: { onsubmit: "return confirm('حذف المستخدم؟')" } %><% end %></td></tr><% end %></table></div>

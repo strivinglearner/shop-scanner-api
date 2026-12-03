@@ -1,12 +1,28 @@
-<div class="card">
-<% if @product.errors.any? %><div class="err"><%= @product.errors.full_messages.join(" — ") %></div><% end %>
 <%= form_with model: [:admin, @product] do |f| %>
-  <label>اسم المنتج</label><%= f.text_field :name, required: true %>
-  <div class="grid2">
-    <div><label>القسم</label><%= f.text_field :category, required: true %></div>
-    <div><label>السعر (ج)</label><%= f.number_field :price, step: "0.01", min: 0 %></div>
-  </div>
-  <label>المخزون</label><%= f.number_field :stock, min: 0 %>
-  <label>الباركودات (واحد في كل سطر)</label><%= f.text_area :barcodes_text %>
-  <p class="row" style="margin-top:16px"><%= f.submit "حفظ", class: "btn" %><%= link_to "رجوع", admin_products_path, class: "btn ghost" %></p>
-<% end %></div>
+<% if @product.errors.any? %><div class="err"><%= @product.errors.full_messages.join("، ") %></div><% end %>
+<div class="card">
+<label>اسم المنتج</label><%= f.text_field :name, required: true %>
+<div class="grid2"><div><label>القسم</label><%= f.text_field :category, required: true, list: "cats" %>
+<datalist id="cats"><% Product.in_store(current_store).distinct.pluck(:category).each do |c| %><option value="<%= c %>"><% end %></datalist></div>
+<div><label>السعر الأساسي (ج)</label><%= f.number_field :price, step: "0.01", min: 0, required: true %></div></div>
+<label>المخزون (بالقطعة)</label><%= f.number_field :stock, min: 0, required: true %></div>
+<div class="card"><h3 style="margin-top:0">الباركودات (كل باركود له سعره)</h3>
+<p class="muted">مثال: باركود القطعة 10 ج ووحدة 1، وباركود العلبة 55 ج وعدد الوحدات 6. اترك السعر فارغاً لاستخدام السعر الأساسي.</p>
+<div id="bcrows">
+<%= f.fields_for :barcodes do |b| %>
+<div class="row bcrow" style="margin-bottom:8px">
+<%= b.text_field :code, placeholder: "الباركود", inputmode: "numeric", class: "ltr", style: "flex:2;min-width:150px" %>
+<%= b.text_field :label, placeholder: "الوصف (قطعة / علبة)", style: "flex:1.3;min-width:110px" %>
+<%= b.number_field :price, placeholder: "السعر", step: "0.01", min: 0, style: "flex:1;min-width:80px" %>
+<%= b.number_field :units, placeholder: "الوحدات", min: 1, style: "flex:.7;min-width:70px" %>
+<label style="margin:0;font-weight:400"><%= b.check_box :_destroy, style: "width:auto" %> حذف</label>
+</div><% end %></div>
+<button type="button" class="btn ghost" id="addbc">+ إضافة باركود</button></div>
+<template id="bctpl"><div class="row bcrow" style="margin-bottom:8px">
+<input name="product[barcodes_attributes][NEW][code]" placeholder="الباركود" inputmode="numeric" class="ltr" style="flex:2;min-width:150px">
+<input name="product[barcodes_attributes][NEW][label]" placeholder="الوصف (قطعة / علبة)" style="flex:1.3;min-width:110px">
+<input name="product[barcodes_attributes][NEW][price]" type="number" step="0.01" min="0" placeholder="السعر" style="flex:1;min-width:80px">
+<input name="product[barcodes_attributes][NEW][units]" type="number" min="1" value="1" style="flex:.7;min-width:70px"></div></template>
+<script>document.getElementById('addbc').onclick=function(){var h=document.getElementById('bctpl').innerHTML.replace(/NEW/g,Date.now());document.getElementById('bcrows').insertAdjacentHTML('beforeend',h)}</script>
+<div class="row"><%= f.submit "حفظ", class: "btn" %> <%= link_to "إلغاء", admin_products_path, class: "btn ghost" %></div>
+<% end %>

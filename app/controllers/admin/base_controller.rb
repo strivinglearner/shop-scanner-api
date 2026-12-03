@@ -1,20 +1,30 @@
 module Admin
   class BaseController < ActionController::Base
     layout "admin"
-    before_action :authenticate!
     protect_from_forgery with: :exception
+    before_action :require_login
+    helper_method :current_admin, :current_store, :money
 
     private
 
-    # HTTP Basic auth. The password lives only in the ADMIN_PASSWORD env var on the host.
-    def authenticate!
-      expected = ENV["ADMIN_PASSWORD"].to_s
-      return head(:service_unavailable) if expected.length < 8
-      authenticate_or_request_with_http_basic("Admin") do |user, pass|
-        ok_user = ActiveSupport::SecurityUtils.secure_compare(user.to_s, ENV.fetch("ADMIN_USER", "admin"))
-        ok_pass = ActiveSupport::SecurityUtils.secure_compare(pass.to_s, expected)
-        ok_user & ok_pass
-      end
+    def current_admin
+      @current_admin ||= AdminUser.find_by(id: session[:admin_id], active: true)
     end
+
+    # Regular admins only ever see the customer store; the super admin can switch to the demo store.
+    def current_store
+      return "alaila" unless current_admin&.super?
+      Product::STORES.include?(session[:store]) ? session[:store] : "alaila"
+    end
+
+    def require_login
+      redirect_to admin_login_path unless current_admin
+    end
+
+    def require_super
+      head :forbidden unless current_admin&.super?
+    end
+
+    def money(n) = "#{ActiveSupport::NumberHelper.number_to_rounded(n.to_f, precision: 2, strip_insignificant_zeros: true)} ج"
   end
 end

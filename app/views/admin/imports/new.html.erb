@@ -1,0 +1,11 @@
+<h2 style="margin-top:0">استيراد المنتجات من Excel</h2>
+<div class="card">
+<p>ارفع ملف <b>.xlsx</b> أو <b>.csv</b>. الصف الأول عناوين الأعمدة (عربي أو إنجليزي): <b>الاسم، القسم، الباركود، السعر، الوصف، الوحدات، المخزون</b>. اكتب صفاً لكل باركود؛ الصفوف بنفس الاسم تُجمع في منتج واحد.</p>
+<p class="muted">المنتج الموجود بنفس الاسم يتم تحديثه. المخزون والقسم اختياريان.</p>
+<%= form_with url: admin_import_path, multipart: true do %>
+<input type="file" name="file" accept=".xlsx,.csv" required>
+<div class="row" style="margin-top:12px"><button class="btn">استيراد</button> <%= link_to "تحميل نموذج CSV", admin_import_template_path, class: "btn ghost" %></div>
+<% end %></div>
+<% if @result %><div class="card"><h3 style="margin-top:0">النتيجة</h3>
+<p>منتجات جديدة: <b><%= @result.products_created %></b> · منتجات محدّثة: <b><%= @result.products_updated %></b> · باركودات محفوظة: <b><%= @result.barcodes_saved %></b></p>
+<% if @result.errors.any? %><div class="err"><b>أخطاء (<%= @result.errors.size %>):</b><br><%= safe_join(@result.errors.first(50), tag.br) %></div><% end %></div><% end %>

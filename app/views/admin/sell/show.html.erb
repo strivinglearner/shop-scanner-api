@@ -1,0 +1,47 @@
+<h2 style="margin-top:0">شاشة البيع</h2>
+<div class="card">
+  <div class="row">
+    <input id="code" class="ltr" inputmode="numeric" placeholder="امسح الباركود أو اكتبه ثم Enter" autofocus style="flex:2;min-width:200px">
+    <input id="q" placeholder="أو ابحث بالاسم" style="flex:2;min-width:160px">
+  </div>
+  <div id="msg" class="muted" style="margin-top:6px"></div>
+  <div id="results" style="margin-top:8px"></div>
+</div>
+<div class="card" style="overflow-x:auto">
+  <table id="cart"><thead><tr><th>الصنف</th><th>السعر</th><th>الكمية</th><th>الإجمالي</th><th></th></tr></thead><tbody></tbody></table>
+  <div class="row" style="justify-content:space-between;margin-top:14px">
+    <div style="font-size:24px;font-weight:800">الإجمالي: <span id="total">0</span> ج</div>
+    <div class="row"><label style="margin:0">المدفوع</label><input id="paid" type="number" step="0.01" min="0" style="width:120px">
+    <div>الباقي: <b id="change">—</b></div></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn cy" id="done" style="font-size:18px;padding:12px 28px">إتمام البيع</button>
+  <button class="btn ghost" id="clear" type="button">مسح</button></div>
+</div>
+<div id="receipt" class="card" style="display:none"></div>
+<script>
+(function(){
+var cart=[],$=function(i){return document.getElementById(i)},tok=document.querySelector('meta[name=csrf-token]').content;
+function fmt(n){return (Math.round(n*100)/100).toString()}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function add(l){var f=cart.find(function(c){return c.key===l.key});if(f)f.qty++;else{l.qty=1;cart.push(l)}render()}
+function render(){var tb=$('cart').tBodies[0],t=0;tb.innerHTML='';
+cart.forEach(function(l,i){var lt=l.price*l.qty;t+=lt;var tr=document.createElement('tr');
+tr.innerHTML='<td><b>'+esc(l.name)+'</b> '+(l.label?'<span class="pill">'+esc(l.label)+'</span>':'')+(l.units>1?' <span class="muted">('+l.units+' وحدات)</span>':'')+'</td><td>'+fmt(l.price)+'</td><td><button type="button" class="btn ghost" data-d="'+i+'" style="padding:2px 10px">−</button> <b>'+l.qty+'</b> <button type="button" class="btn ghost" data-u="'+i+'" style="padding:2px 10px">+</button></td><td>'+fmt(lt)+'</td><td><button type="button" class="btn red" data-x="'+i+'" style="padding:2px 10px">×</button></td>';tb.appendChild(tr)});
+$('total').textContent=fmt(t);upd()}
+function upd(){var t=cart.reduce(function(a,l){return a+l.price*l.qty},0),p=parseFloat($('paid').value);$('change').textContent=isNaN(p)?'—':fmt(p-t)+' ج'}
+$('cart').onclick=function(e){var d=e.target.dataset;if(d.u!=null)cart[d.u].qty++;if(d.d!=null&&--cart[d.d].qty<1)cart.splice(d.d,1);if(d.x!=null)cart.splice(d.x,1);render()};
+$('paid').oninput=upd;$('clear').onclick=function(){cart=[];$('paid').value='';render();$('code').focus()};
+$('code').onkeydown=function(e){if(e.key!=='Enter')return;e.preventDefault();var c=this.value.trim();if(!c)return;this.value='';
+fetch('/admin/sell/lookup?code='+encodeURIComponent(c),{headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(l){add(l);$('msg').textContent='';}).catch(function(){$('msg').textContent='باركود غير موجود: '+c})};
+var tm;$('q').oninput=function(){clearTimeout(tm);var q=this.value.trim();if(!q){$('results').innerHTML='';return}
+tm=setTimeout(function(){fetch('/admin/sell/search?q='+encodeURIComponent(q),{headers:{Accept:'application/json'}}).then(function(r){return r.json()}).then(function(a){
+window._r=a;$('results').innerHTML=a.map(function(l,i){return '<button type="button" class="btn ghost" data-r="'+i+'" style="margin:3px">'+esc(l.name)+(l.label?' · '+esc(l.label):'')+' — '+fmt(l.price)+' ج</button>'}).join('')||'<span class="muted">لا نتائج</span>'})},250)};
+$('results').onclick=function(e){var i=e.target.dataset.r;if(i!=null){add(Object.assign({},window._r[i]));$('code').focus()}};
+$('done').onclick=function(){if(!cart.length)return;var b=this;b.disabled=true;
+var items=cart.map(function(l){return{product_id:l.product_id,barcode_id:l.barcode_id,qty:l.qty}});
+fetch('/admin/sales',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-Token':tok},body:JSON.stringify({items:items,paid:$('paid').value})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(s){
+$('receipt').style.display='block';$('receipt').innerHTML='✅ تم البيع رقم <b>'+s.id+'</b> — الإجمالي <b>'+fmt(s.total)+' ج</b>'+(s.change!=null?' — الباقي <b>'+fmt(s.change)+' ج</b>':'');
+cart=[];$('paid').value='';render();$('code').focus()}).catch(function(){alert('تعذر إتمام البيع، حاول مرة أخرى')}).then(function(){b.disabled=false})};
+render();
+})();
+</script>

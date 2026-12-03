@@ -1,0 +1,8 @@
+<h2 style="margin-top:0">المبيعات</h2>
+<div class="card">إجمالي مبيعات اليوم: <b><%= money(@today_total) %></b></div>
+<div class="card" style="overflow-x:auto"><table>
+<tr><th>#</th><th>الوقت</th><th>الأصناف</th><th>الإجمالي</th><th>المدفوع</th><th>الباقي</th><th>البائع</th></tr>
+<% @sales.each do |s| %><tr><td><%= s.id %></td><td><%= l(s.created_at.in_time_zone("Africa/Cairo"), format: "%Y-%m-%d %H:%M") %></td>
+<td><%= s.sale_items.map { |i| "#{i.name}#{" (#{i.label})" if i.label.present?} ×#{i.qty}" }.join("، ") %></td>
+<td><b><%= money(s.total) %></b></td><td><%= s.paid ? money(s.paid) : "—" %></td><td><%= s.paid ? money(s.paid - s.total) : "—" %></td><td><%= s.admin_user&.label %></td></tr><% end %>
+</table></div>
