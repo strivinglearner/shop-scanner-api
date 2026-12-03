@@ -10,7 +10,10 @@ Rails.application.routes.draw do
 
   # Password-protected dashboard (the only place anything is editable)
   namespace :admin do
-    resources :products, except: :show
+    resources :products, except: :show do
+      resources :barcodes, only: %i[create destroy]
+    end
+    resources :barcodes, only: :create, as: :new_barcode
     root to: redirect("/admin/products")
   end
 

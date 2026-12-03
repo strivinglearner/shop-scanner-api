@@ -21,4 +21,4 @@ textarea{min-height:110px;direction:ltr;font-family:ui-monospace,monospace}.noti
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid2{grid-template-columns:1fr}}
 </style></head>
 <body><header><strong>لوحة إدارة المتجر (تجريبي)</strong><a href="https://shop-scanner-app.pages.dev/" target="_blank" rel="noopener">عرض المتجر ↗</a></header>
-<main><% if notice %><div class="notice"><%= notice %></div><% end %><%= yield %></main></body></html>
+<main><% if notice %><div class="notice"><%= notice %></div><% end %><% if alert %><div class="err"><%= alert %></div><% end %><%= yield %></main></body></html>

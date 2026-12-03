@@ -5,12 +5,29 @@
     <%= link_to "+ منتج جديد", new_admin_product_path, class: "btn" %>
   </form>
 </div>
+<div class="card">
+  <h3 style="margin-top:0">+ إضافة باركود إلى منتج موجود</h3>
+  <%= form_with url: admin_new_barcode_index_path, scope: :barcode, class: "row" do |f| %>
+    <%= f.select :product_id, Product.order(:name).map { |p| [p.name, p.id] }, {}, style: "flex:2;min-width:180px;padding:9px;border:1px solid #c7d2c7;border-radius:8px;font:inherit" %>
+    <%= f.text_field :code, placeholder: "رقم الباركود (6 إلى 14 رقماً)", inputmode: "numeric", pattern: "\\d{6,14}", required: true, style: "flex:2;min-width:180px;direction:ltr" %>
+    <%= f.submit "+ إضافة باركود", class: "btn" %>
+  <% end %>
+</div>
 <div class="card" style="overflow-x:auto"><table>
 <tr><th>المنتج</th><th>القسم</th><th>السعر</th><th>المخزون</th><th>الباركودات</th><th></th></tr>
 <% @products.each do |p| %>
 <tr><td><b><%= p.name %></b></td><td><%= p.category %></td><td><%= p.price.to_f %></td><td><%= p.stock %></td>
-<td><% p.barcodes.each do |b| %><span class="bc"><%= b.code %></span><% end %></td>
+<td>
+  <% p.barcodes.each do |b| %>
+    <span class="bc"><%= b.code %>
+      <%= button_to "×", admin_product_barcode_path(p, b), method: :delete, title: "حذف الباركود", form: { style: "display:inline", onsubmit: "return confirm('حذف الباركود؟')" }, style: "border:0;background:none;color:#b3261e;cursor:pointer;font-size:15px;padding:0 2px" %></span>
+  <% end %>
+  <%= form_with url: admin_product_barcodes_path(p), scope: :barcode, class: "row", style: "margin-top:6px;flex-wrap:nowrap" do |f| %>
+    <%= f.text_field :code, placeholder: "باركود جديد", inputmode: "numeric", pattern: "\\d{6,14}", required: true, style: "width:140px;padding:5px;direction:ltr" %>
+    <%= f.submit "+ باركود", class: "btn ghost", style: "padding:5px 10px" %>
+  <% end %>
+</td>
 <td class="row"><%= link_to "تعديل", edit_admin_product_path(p), class: "btn ghost" %>
-<%= button_to "حذف", admin_product_path(p), method: :delete, class: "btn red", form: { data: {}, onsubmit: "return confirm('حذف المنتج؟')" } %></td></tr>
+<%= button_to "حذف", admin_product_path(p), method: :delete, class: "btn red", form: { onsubmit: "return confirm('حذف المنتج؟')" } %></td></tr>
 <% end %>
 </table><p><%= @products.size %> منتج</p></div>
